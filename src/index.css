@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --washi-paper: #f9f8f4;
+  --sumi-ink: #2c2c2c;
+  --hanko-red: #d63031;
+}
+
+/* Custom Ink Brush Cursor */
+* {
+  cursor: none !important;
+}
+
+body {
+  margin: 0;
+  background-color: var(--washi-paper);
+  color: var(--sumi-ink);
+  font-family: 'Inter', sans-serif;
+  background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+  overflow-x: hidden;
+}
+
+.ink-cursor {
+  width: 20px;
+  height: 20px;
+  background-color: var(--sumi-ink);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: multiply;
+  transition: transform 0.1s ease-out, background-color 0.3s ease;
+  filter: blur(2px);
+}
+
+.ink-cursor-outer {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--sumi-ink);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.2;
+  transition: all 0.2s ease-out;
+}
+
+.cursor-hover {
+  transform: scale(1.5);
+  background-color: var(--hanko-red);
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+}
+
+.paper-grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  background-image: url("https://www.transparenttextures.com/patterns/white-speckles.png");
+  opacity: 0.04;
+  z-index: 100;
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@layer components {
+  .japanese-card {
+    @apply border-l border-t border-black/10 bg-white/40 backdrop-blur-sm 
+           p-8 transition-all duration-500 hover:bg-white/80;
+  }
+}
