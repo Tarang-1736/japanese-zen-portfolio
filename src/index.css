@@ -4,11 +4,33 @@
   --washi-paper: #f9f8f4;
   --sumi-ink: #2c2c2c;
   --hanko-red: #d63031;
+  --sakura-petal: #fcc;
 }
 
-/* Custom Ink Brush Cursor */
-* {
-  cursor: none !important;
+body.night-mode {
+  --washi-paper: #1a1a2e;
+  --sumi-ink: #e0e0e0;
+  --hanko-red: #ff7f50;
+  --sakura-petal: #ffb6c1;
+}
+
+/* 🏮 Logic: Fade and Hide Loading Screen */
+@keyframes fadeOut {
+  0% { opacity: 1; pointer-events: all; }
+  90% { opacity: 1; }
+  100% { opacity: 0; pointer-events: none; visibility: hidden; }
+}
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--washi-paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeOut 3.5s forwards;
 }
 
 body {
@@ -18,69 +40,55 @@ body {
   font-family: 'Inter', sans-serif;
   background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
   overflow-x: hidden;
+  transition: background-color 2s ease-in-out, color 2s ease-in-out;
 }
 
-.ink-cursor {
-  width: 20px;
-  height: 20px;
-  background-color: var(--sumi-ink);
+/* Hide default cursor */
+* { cursor: none !important; }
+
+/* ✍️ Sumi-e Ink Bleed Effect */
+.japanese-card {
+  @apply relative border-l border-t border-black/10 bg-white/40 backdrop-blur-sm 
+         p-8 transition-all duration-500 hover:bg-white/80 overflow-hidden;
+}
+
+.ink-wash {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  background: radial-gradient(circle, rgba(214, 48, 49, 0.1) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: width 0.8s ease-out, height 0.8s ease-out;
+  pointer-events: none;
   border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  z-index: 9999;
-  mix-blend-mode: multiply;
-  transition: transform 0.1s ease-out, background-color 0.3s ease;
-  filter: blur(2px);
 }
 
-.ink-cursor-outer {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--sumi-ink);
+.japanese-card:hover .ink-wash {
+  width: 250%; height: 250%;
+}
+
+/* 🌸 Sakura Petal Animation */
+.sakura-petal {
+  position: fixed;
+  background-color: var(--sakura-petal);
   border-radius: 50%;
-  position: fixed;
+  opacity: 0.6;
   pointer-events: none;
-  z-index: 9998;
-  opacity: 0.2;
-  transition: all 0.2s ease-out;
+  z-index: 999;
+  animation: fall linear infinite;
 }
 
-.cursor-hover {
-  transform: scale(1.5);
-  background-color: var(--hanko-red);
+@keyframes fall {
+  from { transform: translateY(-10vh) rotateZ(0deg); }
+  to { transform: translateY(100vh) rotateZ(720deg); }
 }
 
-.writing-vertical {
-  writing-mode: vertical-rl;
-}
+.vinyl-rotate { animation: spin 3s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-.paper-grain-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  background-image: url("https://www.transparenttextures.com/patterns/white-speckles.png");
-  opacity: 0.04;
-  z-index: 100;
-}
-
-/* Scroll Reveal Animation */
 .reveal {
-  opacity: 0;
-  transform: translateY(20px);
+  opacity: 0; transform: translateY(20px);
   transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@layer components {
-  .japanese-card {
-    @apply border-l border-t border-black/10 bg-white/40 backdrop-blur-sm 
-           p-8 transition-all duration-500 hover:bg-white/80;
-  }
-}
+.reveal.active { opacity: 1; transform: translateY(0); }
